@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2ff; padding: 20px; }
+    .card { background: white; max-width: 380px; margin: auto; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h1 { font-size: 22px; text-align: center; color: #3730a3; }
+    input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; font-size: 16px; background: #4f46e5; color: white; border: none; border-radius: 8px; }
+    h2 { text-align: center; color: #166534; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Percentage Calculator</h1>
+    <p>Marks vachinavi:</p>
+    <input type="number" id="obtained">
+    <p>Total marks:</p>
+    <input type="number" id="total">
+    <br><br>
+    <button onclick="calculate()">Calculate</button>
+    <h2 id="result"></h2>
+  </div>
+  <script>
+    function calculate() {
+      var obtained = Number(document.getElementById("obtained").value);
+      var total = Number(document.getElementById("total").value);
+      if (total <= 0 || obtained < 0 || obtained > total) {
+        document.getElementById("result").innerText = "Correct marks enter cheyandi";
+        return;
+      }
+      var percentage = (obtained / total) * 100;
+      var grade;
+      if (percentage >= 90) grade = "A+";
+      else if (percentage >= 75) grade = "A";
+      else if (percentage >= 60) grade = "B";
+      else if (percentage >= 40) grade = "C";
+      else grade = "Fail";
+      document.getElementById("result").innerText = percentage.toFixed(2) + "% | Grade: " + grade;
+    }
+  </script>
+</body>
+</html>
